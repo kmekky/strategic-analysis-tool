@@ -103,6 +103,223 @@ body.dark .rep{background:#fff;color:#111}
 .finrow input{padding:6px;min-height:36px;min-width:0}
 .finrow.hd input{font-weight:700;text-align:center}
 details summary{cursor:pointer;color:var(--brand);padding:4px 0}
+/* ============================================================
+   Report document — Mekky CS house style
+   A4 sheets, paginated at runtime by paginateDoc()
+   ============================================================ */
+.doc{--mk-900:#06281e;--mk-800:#0a3b2c;--mk-700:#0b5b45;--mk-600:#0a7a57;--mk-500:#0e9468;
+  --mk-gold:#c9a56a;--mk-ink:#1b2534;--mk-body:#4b5563;--mk-mut:#8d99ab;--mk-line:#e3e8ef;
+  --mk-panel:#f8fafc;--mk-blue:#2563eb;--mk-good:#0e9468;
+  color:var(--mk-body);font-size:12.5px;line-height:1.62}
+.doc .docflow{display:none}
+.doc .sheet{position:relative;width:210mm;height:297mm;box-sizing:border-box;overflow:hidden;
+  background:#fff;margin:0 auto 9mm;padding:16mm 14mm 30mm;box-shadow:0 2px 12px rgba(16,24,40,.14);color:var(--mk-body)}
+.doc .sheet.cover{padding-top:12mm}
+.doc .sheetbody{position:relative;height:100%;display:flow-root}
+
+/* ---- masthead ---- */
+.doc .mkbar{height:3.4mm;border-radius:2px;background:linear-gradient(90deg,#0a3b2c 0%,#0a5b45 26%,#0e9468 52%,#7fa36b 76%,#c9a56a 100%)}
+.doc .mast{display:flex;justify-content:space-between;align-items:flex-start;gap:8mm;padding:6.5mm 0 4.5mm}
+.doc .brand{display:flex;gap:4mm;align-items:flex-start;min-width:0}
+.doc .logo{flex:0 0 auto;width:16mm;height:16mm;border-radius:3.6mm;background:var(--mk-900);display:flex;align-items:center;justify-content:center}
+.doc .logo svg{width:10mm;height:10mm}
+.doc .co{font-size:19px;font-weight:700;color:var(--mk-800);line-height:1.2;letter-spacing:.1px}
+.doc .tag{font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--mk-500);margin-top:1.4mm}
+.doc .contact{font-size:8.4px;color:#64748b;margin-top:1.6mm;display:flex;flex-wrap:wrap;align-items:center;gap:1.6mm}
+.doc .contact .dot{color:#cbd5e1}
+.doc .contact svg{width:9px;height:9px;flex:0 0 auto;vertical-align:-1px;color:#0e9468}
+.doc .contact span.i{display:inline-flex;align-items:center;gap:1.2mm}
+.doc .docmeta{text-align:end;flex:0 0 auto;padding-top:1mm}
+.doc .docid{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:7.8px;letter-spacing:.2px;
+  color:#334155;border:1px solid #cbd5e1;border-radius:1.6mm;padding:1.1mm 2.2mm;background:#fff}
+.doc .date{font-size:8.4px;color:#64748b;margin-top:2mm}
+.doc .date b{color:var(--mk-ink)}
+.doc .hair{height:1px;background:var(--mk-line)}
+
+/* ---- cover title block ---- */
+.doc .doctitle{text-align:center;font-size:21px;font-weight:700;line-height:1.25;letter-spacing:1px;
+  text-transform:uppercase;color:#2d3748;padding:5.5mm 0;margin:3mm 0 5mm;border-top:1px solid var(--mk-line);border-bottom:1px solid var(--mk-line)}
+.doc .docsub{text-align:center;font-size:10px;color:#64748b;margin:-2mm 0 7mm;letter-spacing:.2px}
+.doc .docsub b{color:var(--mk-800)}
+
+/* ---- meta panel ---- */
+.doc .panel{background:var(--mk-panel);border:1px solid #eef2f7;border-radius:2mm;padding:5mm 6mm}
+.doc .panel .mrow{display:flex;gap:2mm;font-size:10.2px;line-height:1.85;align-items:baseline}
+.doc .panel .mrow b{flex:0 0 auto;color:var(--mk-ink);font-weight:700}
+.doc .panel .mrow span{color:#4b5563}
+
+
+/* ---- contents ---- */
+.doc .toc{margin:8mm 0 0;padding-top:4mm;border-top:1px solid var(--mk-line)}
+.doc .toc-t{font-size:8px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--mk-500);margin-bottom:3mm}
+.doc .toc-g{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:1.2mm 8mm}
+.doc .toc-i{font-size:10px;color:#475569;display:flex;gap:2.5mm;align-items:baseline;line-height:1.6}
+.doc .toc-i span{font-size:8.6px;font-weight:700;color:var(--mk-500);font-variant-numeric:tabular-nums}
+
+/* ---- confidentiality ---- */
+.doc .conf{margin-top:7mm;display:flex;gap:3mm;align-items:flex-start;background:#f0fdf4;border-inline-start:3px solid var(--mk-500);
+  border-radius:0 1.5mm 1.5mm 0;padding:3.2mm 4mm}
+.doc .conf .lab{font-size:8px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--mk-600);white-space:nowrap;padding-top:.4mm}
+.doc .conf p{margin:0;font-size:9.2px;line-height:1.5;color:#0b5b45}
+
+/* ---- headings ---- */
+.doc .h2blk{display:flex;align-items:center;gap:3mm;margin:7mm 0 3.5mm}
+.doc .h2blk h2{margin:0;font-size:14px;font-weight:700;letter-spacing:.75px;text-transform:uppercase;color:#111827;white-space:nowrap;line-height:1.2}
+.doc .h2blk .num{font-size:10px;font-weight:700;letter-spacing:1.2px;color:var(--mk-500);font-variant-numeric:tabular-nums}
+.doc .h2blk .rule{flex:1 1 auto;height:1px;background:var(--mk-line)}
+.doc .h3blk{margin:5mm 0 2mm}
+.doc .h3blk h3{margin:0;font-size:11px;font-weight:700;color:var(--mk-800);line-height:1.35;display:flex;align-items:center;gap:2mm}
+.doc .h3blk h3::before{content:"";flex:0 0 auto;width:2.6px;height:10px;background:var(--mk-500);border-radius:1px}
+
+/* ---- body copy ---- */
+.doc p{margin:0 0 3.4mm;font-size:12.5px;line-height:1.62;color:var(--mk-body)}
+.doc .blk>p:last-child{margin-bottom:0}
+.doc ul,.doc ol{margin:0 0 3mm;padding-inline-start:5.5mm}
+.doc li{margin:0 0 1.3mm;font-size:11.4px;line-height:1.55}
+.doc li::marker{color:var(--mk-500)}
+.doc b,.doc strong{color:var(--mk-ink);font-weight:700}
+.doc .mut{color:var(--mk-mut);font-size:10px}
+
+/* ---- source tag ---- */
+.doc .src{display:inline-block;font-size:8px;color:#5b6b7c;background:#f4f7f6;border:1px solid #e6ece9;
+  border-radius:1.2mm;padding:.7mm 1.8mm;margin:0 0 2.4mm;letter-spacing:.2px}
+.doc .src.W{border-inline-start:2.5px solid var(--mk-700)}
+.doc .src.D{border-inline-start:2.5px solid var(--mk-gold)}
+.doc .src.T{border-inline-start:2.5px solid #b6c2cc}
+
+/* ---- stat cards ---- */
+.doc .statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin:1mm 0 5mm}
+.doc .stat{border:1px solid var(--mk-line);border-radius:2.4mm;background:#fbfcfe;padding:3.6mm 2.5mm;text-align:center}
+.doc .stat .lab{font-size:7.6px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:#64748b}
+.doc .stat .val{font-size:21px;font-weight:700;line-height:1.15;color:var(--mk-ink);margin-top:1.2mm;font-variant-numeric:tabular-nums}
+.doc .stat .val.sm{font-size:13px;line-height:1.3}
+.doc .stat .val.g{color:var(--mk-500)}.doc .stat .val.b{color:var(--mk-blue)}
+
+/* ---- tables ---- */
+.doc .tblw{overflow-x:auto;overflow-y:visible;margin:0 0 4mm}
+.doc table.t{width:100%;min-width:0;border-collapse:collapse;font-size:9.4px;line-height:1.45}
+.doc table.t th{background:#f1f5f4;color:var(--mk-800);font-weight:700;font-size:8.2px;letter-spacing:.5px;text-transform:uppercase;
+  border-top:1px solid #d9e3df;border-bottom:1px solid #d9e3df;padding:1.8mm 1.8mm;text-align:start;vertical-align:bottom}
+.doc table.t td{border-bottom:1px solid #eef2f7;padding:1.5mm 1.8mm;vertical-align:top;color:var(--mk-body)}
+.doc table.t tr:last-child td{border-bottom:1px solid #d9e3df}
+.doc table.t tr.tot td{background:var(--mk-panel);font-weight:700;color:var(--mk-800)}
+.doc table.t td.n{text-align:center;font-variant-numeric:tabular-nums}
+.doc table.t .src{border:0;background:transparent;padding:0;margin:0;font-size:8.4px}
+
+/* ---- recommendation cards ---- */
+.doc .rec{border:1px solid var(--mk-line);border-inline-start:3px solid #94a3b8;border-radius:2mm;background:#fff;
+  padding:2.8mm 3.4mm;margin:0 0 2.6mm;font-size:10.2px;line-height:1.55;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.doc .rec b{color:var(--mk-ink)}
+.doc .rec.p1{border-inline-start-color:var(--mk-500)}
+.doc .rec.p2{border-inline-start-color:var(--mk-gold)}
+.doc .rec.p3{border-inline-start-color:#94a3b8}
+.doc .rec .mut{font-size:9px;color:#7b8794}
+.doc .chip{display:inline-block;border-radius:9px;padding:.4mm 2mm;font-size:8px;background:#f1f5f4;color:#4b5563;border:1px solid #e6ece9}
+.doc .chip.warn{background:#fff7ed;color:#b45309;border-color:#fde3c4}
+.doc .chip.good{background:#f0fdf4;color:#0b5b45;border-color:#cdeee0}
+
+/* ---- notes ---- */
+.doc .note{border-inline-start:3px solid #b45309;background:#fffbf5;padding:2.4mm 3mm;border-radius:1.5mm;margin:0 0 3mm;font-size:9.6px;color:#7c4a03}
+.doc .note.ok{border-color:var(--mk-500);background:#f4fbf7;color:#0b5b45}
+.doc .note.info{border-color:var(--mk-blue);background:#f5f8ff;color:#1e40af}
+.doc .detail{border:1px dashed #cbd5e1;border-radius:1.5mm;padding:2mm 2.6mm;margin:0 0 2.6mm;background:var(--mk-panel);font-size:9.4px;color:#4b5563}
+.doc .flow span{background:#f1f5f4;border-radius:1.5mm;padding:.8mm 2.2mm;font-size:9px}
+.doc .flow i{color:var(--mk-mut)}
+.doc .as{min-width:8mm;border:1px solid var(--mk-line);border-radius:1.2mm;padding:1mm 0;background:var(--mk-panel);font-weight:700}
+
+
+/* ---- app widgets reused inside the document ---- */
+.doc .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(42mm,1fr));gap:3mm;margin:1mm 0 4mm}
+.doc .kpi div{background:#fbfcfe;border:1px solid var(--mk-line);border-radius:2.4mm;padding:3mm 3.5mm}
+.doc .kpi b{display:block;font-size:17px;line-height:1.2;color:var(--mk-ink);font-variant-numeric:tabular-nums}
+.doc .kpi span{font-size:8.2px;letter-spacing:.3px;color:#64748b}
+.doc .blk h3{margin:4mm 0 2mm;font-size:11px;font-weight:700;color:var(--mk-800);line-height:1.35}
+.doc .grid.g2{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.doc .grid.g2>div{border:1px solid var(--mk-line);border-radius:2mm;padding:2.6mm 3mm;background:#fff}
+.doc .flow{margin:2mm 0 3mm}
+.doc .as{font-size:9px}
+
+/* ---- charts ---- */
+.doc .chart{margin:2mm auto 4mm;max-width:118mm;direction:ltr}
+.doc .chart svg{width:100%;height:auto;display:block}
+.doc .chart svg text{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+.doc .repnote{font-size:8.6px;color:var(--mk-mut);text-align:center;margin:-2mm 0 4mm}
+
+/* ---- running header ---- */
+.doc .sheethead{position:absolute;top:9mm;left:14mm;right:14mm;display:flex;justify-content:space-between;gap:6mm;
+  font-size:7.4px;letter-spacing:.9px;text-transform:uppercase;color:#a3aebc;padding-bottom:2mm;border-bottom:1px solid #f0f3f7}
+.doc .sheet.cover .sheethead{display:none}
+.doc .sheethead .pg{font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+
+/* ---- footer ---- */
+.doc .sheetfoot{position:absolute;left:14mm;right:14mm;bottom:9mm;color:#94a3b8}
+.doc .sf-line{height:1px;background:var(--mk-line);margin-bottom:2.6mm}
+.doc .sf-grid{display:flex;justify-content:space-between;align-items:flex-end;gap:8mm}
+.doc .sf-left{max-width:104mm}
+.doc .sf-left .ttl{font-size:8.4px;font-weight:700;color:#334155;margin-bottom:1.2mm}
+.doc .sf-left p{margin:0 0 1.3mm;font-size:7.8px;line-height:1.45;color:#8d99ab}
+.doc .sf-left .pv{color:#7b8794}
+.doc .sf-hash{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:7.2px;color:#9aa5b4;letter-spacing:.3px}
+.doc .sf-right{text-align:end;flex:0 0 auto}
+.doc .sf-name{font-size:10px;font-weight:700;color:var(--mk-800);line-height:1.3}
+.doc .sf-role{font-size:8.2px;color:#64748b;margin-top:.4mm}
+.doc .sf-co{font-size:8.2px;font-weight:700;color:var(--mk-500);margin-top:.8mm}
+.doc .seal{display:inline-flex;align-items:center;gap:1.2mm;margin-top:1.6mm;border:1.3px dashed var(--mk-500);border-radius:1.8mm;
+  padding:1mm 2.4mm;color:var(--mk-600);font-size:6.8px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;background:#f0fdf4}
+.doc .sf-bottom{display:flex;justify-content:space-between;gap:4mm;margin-top:2.4mm;padding-top:2.2mm;border-top:1px solid #f0f3f7;
+  font-size:7.4px;color:#9aa5b4;letter-spacing:.2px}
+.doc .sheet.cover .sheetfoot .sf-line{margin-top:0}
+
+/* ---- print ---- */
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff!important}
+  header.top,nav.steps,.hide-print,.noprint,main>.foot,main>.row,.card.noprint{display:none!important}
+  main{max-width:none;margin:0;padding:0}
+  .doc{margin:0}
+  .doc .sheet{margin:0;box-shadow:none;break-after:page;page-break-after:always}
+  .doc .tblw{overflow:visible}
+  .doc .sheet:last-child{break-after:auto;page-break-after:auto}
+  .doc,.doc *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+
+/* ---- flow mode (phones): no A4 sheets ---- */
+.doc.flowmode{background:#fff;border-radius:2mm;box-shadow:0 1px 6px rgba(16,24,40,.12);overflow:hidden;margin:0 0 6mm}
+.doc.flowmode .docflow{display:block;padding:0 5mm 2mm}
+.doc.flowmode .mkbar{margin:0 -5mm 4mm;border-radius:0}
+.doc.flowmode .sheetfoot{position:static;padding:4mm 5mm 5mm;left:auto;right:auto;bottom:auto;margin-top:4mm;border-top:1px solid var(--mk-line)}
+.doc.flowmode .sf-grid{flex-direction:column;align-items:flex-start;gap:4mm}
+.doc.flowmode .sf-right{text-align:start}
+.doc.flowmode .toc-g{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}
+.doc.flowmode .statrow{grid-template-columns:repeat(2,1fr)}
+.doc.flowmode .chart{max-width:100%}
+.doc.flowmode .mast{flex-direction:column;gap:3mm}
+.doc.flowmode .docmeta{text-align:start}
+.doc.flowmode .doctitle{font-size:17px;letter-spacing:.5px;padding:4mm 0}
+.doc.flowmode table.t{font-size:9px}
+
+/* ---- phones: one continuous sheet ---- */
+@media screen and (max-width:819px){
+  .doc .sheet{width:auto;height:auto;min-height:0;padding:9mm 6mm 10mm;margin:0 0 6mm;overflow:visible;box-shadow:0 1px 6px rgba(16,24,40,.12)}
+  .doc .sheetbody{height:auto}
+  .doc .sheethead{display:none}
+  .doc .sheetfoot{position:static;margin-top:8mm}
+  .doc .sheet:not(:last-child) .sheetfoot{display:none}
+  .doc .mast{flex-direction:column;gap:3mm}
+  .doc .docmeta{text-align:start}
+  .doc .doctitle{font-size:16px;letter-spacing:.4px}
+  .doc .statrow{grid-template-columns:repeat(2,1fr)}
+  .doc .sf-grid{flex-direction:column;align-items:flex-start;gap:4mm}
+  .doc .sf-right{text-align:start}
+  .doc .chart{max-width:100%}
+}
+/* RTL refinements: no letter-spacing on Arabic script */
+.doc[dir=rtl] .tag,.doc[dir=rtl] .doctitle,.doc[dir=rtl] .h2blk h2,.doc[dir=rtl] .h2blk .num,
+.doc[dir=rtl] .sheethead,.doc[dir=rtl] .conf .lab,.doc[dir=rtl] .seal,.doc[dir=rtl] .stat .lab,
+.doc[dir=rtl] table.t th{letter-spacing:0}
+.doc[dir=rtl] .conf{border-radius:1.5mm 0 0 1.5mm}
+.doc[dir=rtl] .toc-t,.doc[dir=rtl] .toc-i span{letter-spacing:0}
 </style></head><body><div id="app"></div><script>
 /* ENGINE: pure calculations. Rules cite Wheelen & Hunger 13th ed. (W) and David (D). */
 const E = {};
@@ -668,7 +885,7 @@ function scatter(o) {
 /* Horizontal bars. items: {label,val,color,detail}; max */
 function bars(items, max, o) {
   o = o || {};
-  const W = 360, rowH = 28, lw = 112, H = items.length * rowH + 24, bw = W - lw - 40;
+  const W = 380, rowH = 32, lw = 128, H = items.length * rowH + 24, bw = W - lw - 40;
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
   const det = [];
   const mn = o.min || 0;
@@ -677,8 +894,12 @@ function bars(items, max, o) {
     const y = 4 + i * rowH, w = Math.max(2, ((it.val - mn) / (max - mn)) * bw);
     det.push(it.detail || '');
     s += `<g class="pt" data-i="${i}" tabindex="0"><rect x="0" y="${y - 2}" width="${W}" height="${rowH}" fill="transparent"/>`;
-    wrap(it.label, 20).slice(0, 2).forEach((ln, k, a) => (s += svgT(lw - 4, y + (a.length === 1 ? 14 : 10 + k * 10), ln, { size: 9, anchor: 'end', fill: '#333' })));
-    s += `<rect x="${lw}" y="${y}" width="${w}" height="${rowH - 10}" rx="3" fill="${it.color || COL.brand}"/>` + svgT(lw + w + 4, y + 12, f2(it.val), { size: 10, anchor: 'start', bold: 1, fill: '#333' }) + '</g>';
+    (function () { const mx = lw - 8, w = (t) => t.length * (LANG === 'ar' ? 4.35 : 5.85); let ls = [], cur = '';
+      String(it.label).split(/\s+/).forEach((wd) => { if (w(cur ? cur + ' ' + wd : wd) > mx && cur) { ls.push(cur); cur = wd; } else cur = cur ? cur + ' ' + wd : wd; });
+      if (cur) ls.push(cur);
+      if (ls.length > 2) { ls = ls.slice(0, 2); ls[1] = ls[1].replace(/\s+\S*$/, '') + '…'; }
+      ls.forEach((ln, k, a) => (s += svgT(lw - 4, y + (a.length === 1 ? 16 : 11 + k * 11), ln, { size: 9, anchor: 'end', fill: '#333' }))); })();
+    s += `<rect x="${lw}" y="${y + 2}" width="${w}" height="${rowH - 12}" rx="3" fill="${it.color || COL.brand}"/>` + svgT(lw + w + 4, y + 15, f2(it.val), { size: 10, anchor: 'start', bold: 1, fill: '#333' }) + '</g>';
   });
   return { svg: s + '</svg>', det };
 }
@@ -925,48 +1146,259 @@ function recCard(S, r) {
   <span class="mut">${L('مؤشرات المتابعة', 'KPIs', 'Indicateurs')}: ${esc(tx(V.kpi[r.kind] || ''))}</span>
   ${gaps.length ? `<br><span class="chip warn">${L('تنبيه: لا تؤيده', 'Note: not backed by', 'Note : non soutenu par')} ${gaps.map((g) => g.toUpperCase()).join(', ')}</span>` : ''}</div>`;
 }
-function buildReport(S, mk) {
-  const R = E.recommend(S), lb = E.labels(S), now = new Date().toISOString().slice(0, 10);
+/* ================= report document (Mekky CS house style) ================= */
+const MK = { co: "Mekky's Consulting Services LLC", phone: '+20 102 009 4446', mail: 'Karim@Mekkycs.com', web: 'https://mekkycs.com' };
+const ICO = {
+  ph: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h4l2 5-2.5 1.5a12 12 0 006 6L15 14l5 2v4a1 1 0 01-1 1A16 16 0 013 5a1 1 0 011-1z"/></svg>',
+  ml: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7.5l9 6 9-6"/></svg>',
+  wb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 4.5 4 13.5 0 18M12 3c-4 4.5-4 13.5 0 18"/></svg>',
+};
+const MONTHS = {
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+  fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+  ar: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+};
+function dateStr(d) { const m = MONTHS[LANG] || MONTHS.en; return LANG === 'en' ? `${m[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}` : `${d.getDate()} ${m[d.getMonth()]} ${d.getFullYear()}`; }
+function docHash(S) { let h = 2166136261; const s = JSON.stringify(S); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(16).toUpperCase().padStart(8, '0'); }
+function reportId(S) {
+  const slug = (tx(S.profile.name) || '').replace(/[^A-Za-z0-9]+/g, '').slice(0, 12).toUpperCase() || 'COMPANY';
+  const d = new Date(); const ds = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+  return 'SAT-' + slug + '-' + ds + '-' + docHash(S).slice(0, 4);
+}
+function mastHTML(id, dstr) {
+  return `<div class="mkbar"></div>
+  <div class="mast">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 40 40" fill="none"><path d="M9 30V11l11 10 11-10v19" stroke="#c9a56a" stroke-width="2.4" stroke-linecap="square"/><path d="M8.5 34h23" stroke="#c9a56a" stroke-width="1.1" opacity=".7"/></svg></div>
+      <div>
+        <div class="co">${esc(MK.co)}</div>
+        <div class="tag">${esc(L('الإدارة الاستراتيجية والاستشارات التنفيذية', 'Strategic management & executive advisory', 'Management stratégique & conseil exécutif'))}</div>
+        <div class="contact"><span class="i" dir="ltr">${ICO.ph}${esc(MK.phone)}</span><span class="dot">·</span><span class="i" dir="ltr">${ICO.ml}${esc(MK.mail)}</span><span class="dot">·</span><span class="i" dir="ltr">${ICO.wb}${esc(MK.web)}</span></div>
+      </div>
+    </div>
+    <div class="docmeta"><div class="docid">${esc(id)}</div><div class="date"><b>${L('التاريخ', 'Date', 'Date')}:</b> ${esc(dstr)}</div></div>
+  </div>
+  <div class="hair"></div>`;
+}
+function statRow(S, R) {
+  const sp = tx(V.spaceProf[R.sp.prof]);
+  const it = [['EFAS', f2(E.efas(S).total), ''], ['IFAS', f2(E.ifas(S).total), ''], ['SFAS', f2(E.sfas(S).total), ''],
+    ['SPACE', sp, 'g'], ['IE', E.ROMAN[R.ie.cell], 'b'], [L('الاستراتيجية الكبرى', 'Grand strategy', 'Grande stratégie'), 'Q' + E.ROMAN[R.gr.q], 'b']];
+  return '<div class="statrow">' + it.map((x) => `<div class="stat"><div class="lab">${esc(x[0])}</div><div class="val ${x[2]}${String(x[1]).length > 5 ? ' sm' : ''}">${esc(x[1])}</div></div>`).join('') + '</div>';
+}
+const SECTIONS = [
+  ['01', () => L('الملخص التنفيذي', 'Executive summary', 'Résumé exécutif')],
+  ['02', () => L('نبذة عن الشركة', 'Company profile', 'Profil de l’entreprise')],
+  ['03', () => L('التدقيق الخارجي', 'External audit', 'Audit externe')],
+  ['04', () => L('التدقيق الداخلي', 'Internal audit', 'Audit interne')],
+  ['05', () => L('التركيب: SFAS وTOWS', 'Synthesis: SFAS and TOWS', 'Synthèse : SFAS et TOWS')],
+  ['06', () => L('مصفوفات الخيارات', 'Option matrices', 'Matrices d’options')],
+  ['07', () => L('الاختيار: QSPM والتقارب', 'Choice: QSPM and convergence', 'Choix : QSPM et convergence')],
+  ['08', () => L('التوصيات حسب الأولوية', 'Prioritised recommendations', 'Recommandations hiérarchisées')],
+  ['09', () => L('المنهجية والمصادر', 'Methodology and sources', 'Méthodologie et sources')],
+];
+function docBlocks(S, mk) {
+  const B = [], R = E.recommend(S), lb = E.labels(S);
+  const dstr = dateStr(new Date()), id = reportId(S);
   const nm = tx(S.profile.name) || L('شركة دون اسم', 'Unnamed company', 'Entreprise sans nom');
   const hsrc = (k) => { const s = SOURCES.find((x) => x[0] === k); return s ? `<span class="src ${s[1]}">${esc(tx(V.src[s[1]]))} · ${esc(L(s[2], s[3], s[4]))}</span>` : ''; };
-  let h = `<div class="rep"><div class="cover"><h1>${L('تقرير التحليل الاستراتيجي', 'Strategic analysis report', 'Rapport d’analyse stratégique')}</h1><div style="font-size:1.3rem;font-weight:700">${esc(nm)}</div><div class="mut">${esc(tx(S.profile.industry))} · ${esc(tx(S.profile.country))} · ${now}</div>${S.example ? `<div class="note">${esc(tx(S.profile.notes))}</div>` : ''}<div class="sig">${SIG()}</div></div>`;
-  h += `<h2>${L('الملخص التنفيذي', 'Executive summary', 'Résumé exécutif')}</h2>` + execSummary(S, R).map((p) => `<p>${esc(p)}</p>`).join('');
-  h += `<div class="kpi"><div><b>${f2(E.efas(S).total)}</b><span>EFAS</span></div><div><b>${f2(E.ifas(S).total)}</b><span>IFAS</span></div><div><b>${f2(E.sfas(S).total)}</b><span>SFAS</span></div><div><b>${esc(tx(V.spaceProf[R.sp.prof]))}</b><span>SPACE</span></div><div><b>${E.ROMAN[R.ie.cell]}</b><span>IE</span></div><div><b>Q${E.ROMAN[R.gr.q]}</b><span>${L('كبرى', 'Grand', 'Grande')}</span></div></div>`;
-  h += `<h3>${L('أهم التوصيات', 'Top recommendations', 'Principales recommandations')}</h3>` + R.rows.filter((r) => r.tier === 1).map((r) => recCard(S, r)).join('');
-  h += `<h2>1. ${L('نبذة عن الشركة', 'Company profile', 'Profil de l’entreprise')}</h2><p><b>${L('الرسالة', 'Mission', 'Mission')}:</b> ${esc(tx(S.profile.mission))}</p><p>${esc(tx(S.profile.size))}. ${L('نمو القطاع', 'Industry growth', 'Croissance du secteur')}: ${esc(S.profile.growth)}%.</p>`;
-  h += `<h2>2. ${L('التدقيق الخارجي', 'External audit', 'Audit externe')}</h2>` + hsrc('STEEP / PESTEL') + hsrc('Issues priority matrix') + `<h3>PESTEL</h3>`;
-  ['P', 'E', 'S', 'T', 'N', 'L'].forEach((c) => { const l = S.ext.filter((f) => f.cat === c); if (l.length) h += `<p><b>${tx(V.cat[c])}:</b> ` + l.map((f) => `${tagc(f.type)} ${esc(lb[f.id])} ${esc(fname(f))}`).join(' · ') + '</p>'; });
-  h += issuesChart(S, mk) + `<h3>EFAS</h3>` + hsrc('EFAS') + factorTable(E.efas(S), S, {}) + mk(barsFor(E.efas(S), S, 1)) + `<p>${L('مجموع', 'Total', 'Total')} ${f2(E.efas(S).total)}: ${scoreRead(E.efas(S).total, 3, 2, 4)}.</p>`;
-  h += `<h3>${L('القوى الخمس (الست)', 'Five (six) forces', 'Cinq (six) forces')}</h3>` + hsrc('Porter five forces + stakeholders') + forcesChart(S, mk) + '<ul>' + E.FORCES.map((k) => { const f = S.forces.find((x) => x.k === k) || {}; return `<li><b>${esc(tx(V.forces[k]))}:</b> ${tx(V.lvl[f.lvl || 'M'])}. ${esc(tx(f.note))}</li>`; }).join('') + `</ul><p>${L('متوسط الشدة (للمساعدة)', 'Average intensity (aid)', 'Intensité moyenne (aide)')}: ${tx(V.lvl[E.forces(S).level])}.</p>`;
-  h += `<h3>${L('مصفوفة الصناعة', 'Industry matrix', 'Matrice sectorielle')}</h3>` + hsrc('Industry matrix') + industryView(S, mk);
-  if (S.groups.firms.length) h += `<h3>${L('المجموعات الاستراتيجية', 'Strategic groups', 'Groupes stratégiques')}</h3>` + hsrc('Strategic groups') + groupsChart(S, mk);
-  if (S.stake.length) h += `<h3>${L('أصحاب المصلحة', 'Stakeholders', 'Parties prenantes')}</h3>` + hsrc('Strategic choice and scenarios') + stakeChart(S, mk) + '<ol>' + S.stake.map((s) => `<li>${esc(tx(s.name))}: ${tx(V.stk[stakeQ(s)])}</li>`).join('') + '</ol>';
-  h += `<h2>3. ${L('التدقيق الداخلي', 'Internal audit', 'Audit interne')}</h2><h3>IFAS</h3>` + hsrc('IFAS') + factorTable(E.ifas(S), S, {}) + mk(barsFor(E.ifas(S), S, 1)) + `<p>${L('مجموع', 'Total', 'Total')} ${f2(E.ifas(S).total)}: ${scoreRead(E.ifas(S).total, 3, 2, 4)}.</p>`;
+  const add = (html, cls) => B.push(`<div class="blk ${cls || ''}">${html}</div>`);
+  const h2 = (n) => { const t = SECTIONS.find((x) => x[0] === n)[1](); B.push(`<div class="blk h2blk"><span class="num">${n}</span><h2>${esc(t)}</h2><span class="rule"></span></div>`); };
+  const h3 = (t) => B.push(`<div class="blk h3blk"><h3>${esc(t)}</h3></div>`);
+
+  /* ---- cover ---- */
+  const rows = [
+    [L('العنوان', 'Title', 'Titre'), `${nm} — ${L('تقرير التحليل الاستراتيجي', 'Strategic analysis report', 'Rapport d’analyse stratégique')}`],
+    [L('التصنيف', 'Category', 'Catégorie'), L('تحليل استراتيجي وتوصيات', 'Strategic analysis and recommendations', 'Analyse stratégique et recommandations')],
+    [L('أُعدّ لصالح', 'Prepared for', 'Préparé pour'), nm],
+    [L('أُعدّ بواسطة', 'Prepared by', 'Préparé par'), `${L('د. كريم مكي', 'Dr. Karim Mekky', 'Dr Karim Mekky')}, ${L('الشريك الإداري وكبير المستشارين الاستراتيجيين', 'Managing Partner & Lead Strategic Advisor', 'Associé gérant & conseiller stratégique principal')}`],
+    [L('الجهة', 'Firm', 'Cabinet'), MK.co],
+    [L('المنهج', 'Method', 'Méthode'), L('ويلن وهنغر، الطبعة 13، مع أطر ديفيد موسومة في القسم 09', 'Wheelen & Hunger, 13th ed., with David frameworks labelled in section 09', 'Wheelen & Hunger, 13e éd., cadres de David signalés en section 09')],
+    [L('رقم التقرير', 'Report ID', 'ID du rapport'), id],
+    [L('التاريخ', 'Date', 'Date'), dstr],
+  ];
+  const cover = `${mastHTML(id, dstr)}
+  <div class="doctitle">${esc(L('تقرير التحليل الاستراتيجي', 'Strategic analysis report', 'Rapport d’analyse stratégique'))}</div>
+  <div class="docsub"><b>${esc(nm)}</b> · ${esc(tx(S.profile.industry))} · ${esc(tx(S.profile.country))}</div>
+  <div class="panel">${rows.map((r) => `<div class="mrow"><b>${esc(r[0])}:</b><span>${esc(r[1])}</span></div>`).join('')}</div>
+  <div class="toc"><div class="toc-t">${L('المحتويات', 'Contents', 'Sommaire')}</div><div class="toc-g">${SECTIONS.map((x) => `<div class="toc-i"><span>${x[0]}</span>${esc(x[1]())}</div>`).join('')}</div></div>
+  <div class="conf"><span class="lab">${L('سري', 'Confidential', 'Confidentiel')}</span><p>${esc(L(`أُعدّ هذا التقرير لصالح ${nm} للاستخدام التنفيذي الداخلي. يحتوي على أرقام الشركة كما أدخلها العميل. لا يُوزَّع خارج الشركة دون موافقة كتابية من ${MK.co}.`, `Prepared for ${nm} for internal executive use. It contains the company’s own figures as entered by the client. Not for distribution outside the organisation without the written consent of ${MK.co}.`, `Préparé pour ${nm} à usage exécutif interne. Il contient les chiffres de l’entreprise tels que saisis par le client. Diffusion hors de l’organisation interdite sans accord écrit de ${MK.co}.`))}</p></div>`;
+  B.push(`<div class="blk coverblk">${cover}</div>`);
+
+  /* ---- 01 executive summary ---- */
+  h2('01');
+  execSummary(S, R).forEach((p) => add(`<p>${esc(p)}</p>`));
+  add(statRow(S, R), 'keep');
+  h3(L('أهم التوصيات', 'Top recommendations', 'Principales recommandations'));
+  R.rows.filter((r) => r.tier === 1).forEach((r) => add(recCard(S, r), 'keep'));
+
+  /* ---- 02 profile ---- */
+  h2('02');
+  add(`<p><b>${L('الرسالة', 'Mission', 'Mission')}:</b> ${esc(tx(S.profile.mission))}</p>`);
+  add(`<p>${esc(tx(S.profile.size))}. ${L('نمو القطاع', 'Industry growth', 'Croissance du secteur')}: ${esc(S.profile.growth)}%.</p>`);
+
+  /* ---- 03 external ---- */
+  h2('03');
+  add(hsrc('STEEP / PESTEL'));
+  ['P', 'E', 'S', 'T', 'N', 'L'].forEach((c) => { const l = S.ext.filter((f) => f.cat === c); if (l.length) add(`<p><b>${tx(V.cat[c])}:</b> ` + l.map((f) => `${tagc(f.type)} ${esc(lb[f.id])} ${esc(fname(f))}`).join(' · ') + '</p>'); });
+  add(hsrc('Issues priority matrix')); add(issuesChart(S, mk), 'keep');
+  h3('EFAS'); add(hsrc('EFAS')); add(factorTable(E.efas(S), S, {}), 'tbl'); add(mk(barsFor(E.efas(S), S, 1)), 'keep');
+  add(`<p>${L('مجموع', 'Total', 'Total')} ${f2(E.efas(S).total)}: ${scoreRead(E.efas(S).total, 3, 2, 4)}.</p>`);
+  h3(L('القوى الخمس (الست)', 'Five (six) forces', 'Cinq (six) forces')); add(hsrc('Porter five forces + stakeholders')); add(forcesChart(S, mk), 'keep');
+  add('<ul>' + E.FORCES.map((k) => { const f = S.forces.find((x) => x.k === k) || {}; return `<li><b>${esc(tx(V.forces[k]))}:</b> ${tx(V.lvl[f.lvl || 'M'])}. ${esc(tx(f.note))}</li>`; }).join('') + '</ul>');
+  add(`<p class="mut">${L('متوسط الشدة (للمساعدة)', 'Average intensity (aid)', 'Intensité moyenne (aide)')}: ${tx(V.lvl[E.forces(S).level])}.</p>`);
+  h3(L('مصفوفة الصناعة', 'Industry matrix', 'Matrice sectorielle')); add(hsrc('Industry matrix')); add(industryView(S, mk), 'tbl');
+  if (S.groups.firms.length) { h3(L('المجموعات الاستراتيجية', 'Strategic groups', 'Groupes stratégiques')); add(hsrc('Strategic groups')); add(groupsChart(S, mk), 'keep'); }
+  if (S.stake.length) { h3(L('أصحاب المصلحة', 'Stakeholders', 'Parties prenantes')); add(hsrc('Strategic choice and scenarios')); add(stakeChart(S, mk), 'keep'); add('<ol>' + S.stake.map((s) => `<li>${esc(tx(s.name))}: ${tx(V.stk[stakeQ(s)])}</li>`).join('') + '</ol>'); }
+
+  /* ---- 04 internal ---- */
+  h2('04');
+  h3('IFAS'); add(hsrc('IFAS')); add(factorTable(E.ifas(S), S, {}), 'tbl'); add(mk(barsFor(E.ifas(S), S, 1)), 'keep');
+  add(`<p>${L('مجموع', 'Total', 'Total')} ${f2(E.ifas(S).total)}: ${scoreRead(E.ifas(S).total, 3, 2, 4)}.</p>`);
   const vr = S.int.filter((f) => f.type === 'S' && f.vrio);
-  if (vr.length) h += `<h3>VRIO</h3>` + hsrc('VRIO') + `<div class="tblw"><table class="t"><tr><th>${L('القوة', 'Strength', 'Force')}</th>${V.vq.map((q) => `<th>${esc(tx(q))}</th>`).join('')}<th>${L('النتيجة', 'Result', 'Résultat')}</th></tr>` + vr.map((f) => `<tr><td>${esc(fname(f))}</td>${f.vrio.map((b) => `<td class="n">${b ? '✓' : '✗'}</td>`).join('')}<td>${esc(tx(V.vrio[E.vrio(f.vrio).lvl]))}</td></tr>`).join('') + '</table></div>';
-  h += `<h3>${L('سلسلة القيمة', 'Value chain', 'Chaîne de valeur')}</h3>` + hsrc('Value chain') + vcChart(S, mk);
-  h += `<h3>${L('النسب المالية', 'Financial ratios', 'Ratios financiers')}</h3>` + hsrc('Financial ratios') + ratiosView(S);
-  h += `<h2>4. ${L('التركيب: SFAS وTOWS', 'Synthesis: SFAS and TOWS', 'Synthèse : SFAS et TOWS')}</h2>` + hsrc('SFAS') + sfasView(S, mk) + hsrc('TOWS') + towsView(S);
-  h += `<h2>5. ${L('مصفوفات الخيارات', 'Option matrices', 'Matrices d’options')}</h2><h3>SPACE</h3>` + hsrc('SPACE') + spaceChart(S, mk) + `<p>FS ${f2(R.sp.FS)}, IS ${f2(R.sp.IS)}, CA ${f2(R.sp.CA)}, ES ${f2(R.sp.ES)} → x ${f2(R.sp.x)}, y ${f2(R.sp.y)}: <b>${tx(V.spaceProf[R.sp.prof])}</b>.</p>`;
-  h += `<h3>IE</h3>` + hsrc('IE matrix') + `<p>EFE ${f2(R.efe.total)} / IFE ${f2(R.ife.total)} → ${L('الخلية', 'cell', 'case')} <b>${E.ROMAN[R.ie.cell]}</b>: ${tx(V.region[R.ie.region])}.</p>` + ieChart(S, mk);
-  if (S.units.length) h += `<h3>${L('محفظة BCG', 'BCG portfolio', 'Portefeuille BCG')}</h3>` + hsrc('BCG growth-share') + bcgChart(S, mk) + `<h3>GE</h3>` + hsrc('GE business screen') + geChart(S, mk);
-  h += `<h3>${L('مصفوفة الاستراتيجية الكبرى', 'Grand Strategy matrix', 'Matrice de grande stratégie')}</h3>` + hsrc('Grand strategy matrix') + grandChart(S, mk);
+  if (vr.length) { h3('VRIO'); add(hsrc('VRIO')); add(`<table class="t"><tr><th>${L('القوة', 'Strength', 'Force')}</th>${V.vq.map((q) => `<th>${esc(tx(q))}</th>`).join('')}<th>${L('النتيجة', 'Result', 'Résultat')}</th></tr>` + vr.map((f) => `<tr><td>${esc(fname(f))}</td>${f.vrio.map((b) => `<td class="n">${b ? '✓' : '✗'}</td>`).join('')}<td>${esc(tx(V.vrio[E.vrio(f.vrio).lvl]))}</td></tr>`).join('') + '</table>', 'tbl'); }
+  h3(L('سلسلة القيمة', 'Value chain', 'Chaîne de valeur')); add(hsrc('Value chain')); add(vcChart(S, mk), 'keep');
+  h3(L('النسب المالية', 'Financial ratios', 'Ratios financiers')); add(hsrc('Financial ratios')); add(ratiosView(S), 'tbl');
+
+  /* ---- 05 synthesis ---- */
+  h2('05');
+  add(hsrc('SFAS')); add(sfasView(S, mk), 'mix'); add(hsrc('TOWS')); add(towsView(S), 'mix');
+
+  /* ---- 06 option matrices ---- */
+  h2('06');
+  h3('SPACE'); add(hsrc('SPACE')); add(spaceChart(S, mk), 'keep');
+  add(`<p>FS ${f2(R.sp.FS)}, IS ${f2(R.sp.IS)}, CA ${f2(R.sp.CA)}, ES ${f2(R.sp.ES)} → x ${f2(R.sp.x)}, y ${f2(R.sp.y)}: <b>${tx(V.spaceProf[R.sp.prof])}</b>.</p>`);
+  h3('IE'); add(hsrc('IE matrix'));
+  add(`<p>EFE ${f2(R.efe.total)} / IFE ${f2(R.ife.total)} → ${L('الخلية', 'cell', 'case')} <b>${E.ROMAN[R.ie.cell]}</b>: ${tx(V.region[R.ie.region])}.</p>`); add(ieChart(S, mk), 'keep');
+  if (S.units.length) { h3(L('محفظة BCG', 'BCG portfolio', 'Portefeuille BCG')); add(hsrc('BCG growth-share')); add(bcgChart(S, mk), 'keep'); h3('GE'); add(hsrc('GE business screen')); add(geChart(S, mk), 'keep'); }
+  h3(L('مصفوفة الاستراتيجية الكبرى', 'Grand Strategy matrix', 'Matrice de grande stratégie')); add(hsrc('Grand strategy matrix')); add(grandChart(S, mk), 'keep');
   const g = E.generic(S);
-  h += `<h3>${L('الاستراتيجيات العامة لبورتر', 'Porter generic strategies', 'Stratégies génériques de Porter')}</h3>` + hsrc('Porter generic strategies') + `<p>${L('توافق قيادة التكلفة', 'Cost-leadership fit', 'Adéquation coûts')} ${pc(g.cost)}, ${L('التمايز', 'differentiation', 'différenciation')} ${pc(g.diff)} → <b>${esc(tx(V.kind[g.pick]))}</b>${g.stuck ? ' · ' + L('تنبيه: دون 50% في الاثنين (خطر العالق في الوسط)', 'warning: below 50% on both (stuck in the middle)', 'alerte : < 50 % sur les deux (piège du milieu)') : ''}.</p>`;
-  h += `<h2>6. QSPM</h2>` + hsrc('QSPM') + qspmView(S, mk, false) + `<h3>${L('التقارب بين المصفوفات', 'Convergence of the matrices', 'Convergence des matrices')}</h3>` + convergence(S);
-  h += `<h2>7. ${L('التوصيات حسب الأولوية', 'Prioritised recommendations', 'Recommandations hiérarchisées')}</h2>` + hsrc('Priority tiers and convergence');
-  [1, 2, 3].forEach((t) => { const l = R.rows.filter((r) => r.tier === t); if (l.length) h += `<h3>${tierName(t)}</h3>` + l.map((r) => recCard(S, r)).join(''); });
-  if (S.units.length) { h += `<h3>${L('تحركات المحفظة', 'Portfolio moves', 'Mouvements de portefeuille')}</h3><ul>`; E.bcg(S).forEach((b) => { const ge = E.ge(S).find((x) => x.id === b.id); h += `<li><b>${esc(tx(b.name))}</b>: ${tx(V.bcg[b.cell])}${ge ? ' / ' + tx(V.ge[ge.grp]) : ''} → ${E.MENU.bcg[b.cell].slice(0, 3).map((k) => tx(V.kind[k])).join('، ')}</li>`; }); h += '</ul>'; }
-  h += `<h2>8. ${L('المنهجية والمصادر', 'Methodology and sources', 'Méthodologie et sources')}</h2><div class="tblw"><table class="t"><tr><th>${L('الإطار', 'Framework', 'Cadre')}</th><th>${L('المصدر', 'Source', 'Source')}</th><th>${L('الموضع', 'Where', 'Où')}</th><th>${L('القاعدة', 'Rule', 'Règle')}</th></tr>` + SOURCES.map((s) => `<tr><td>${esc(s[0])}</td><td>${esc(tx(V.src[s[1]]))}</td><td>${esc(L(s[2], s[3], s[4]))}</td><td>${esc(L(s[5] || '', s[6] || '', s[7] || ''))}</td></tr>`).join('') + '</table></div>';
-  h += `<p class="mut">${L('المرجع: Wheelen & Hunger، Strategic Management and Business Policy: Toward Global Sustainability، الطبعة 13. ديفيد: Strategic Management: Concepts and Cases.', 'Reference: Wheelen & Hunger, Strategic Management and Business Policy: Toward Global Sustainability, 13th ed. David: Strategic Management: Concepts and Cases.', 'Référence : Wheelen & Hunger, Strategic Management and Business Policy, 13e éd. David : Strategic Management: Concepts and Cases.')}</p>`;
-  h += `<h3>${L('حدود التحليل', 'Limitations', 'Limites')}</h3><ul>` + LIMITS.map((x) => `<li>${esc(L(x[0], x[1], x[2]))}</li>`).join('') + '</ul>';
-  h += `<div class="foot"><span class="sig">${SIG()}</span><br>${PRIV()}</div></div>`;
-  return h;
+  h3(L('الاستراتيجيات العامة لبورتر', 'Porter generic strategies', 'Stratégies génériques de Porter')); add(hsrc('Porter generic strategies'));
+  add(`<p>${L('توافق قيادة التكلفة', 'Cost-leadership fit', 'Adéquation coûts')} ${pc(g.cost)}, ${L('التمايز', 'differentiation', 'différenciation')} ${pc(g.diff)} → <b>${esc(tx(V.kind[g.pick]))}</b>${g.stuck ? ' · ' + L('تنبيه: دون 50% في الاثنين (خطر العالق في الوسط)', 'warning: below 50% on both (stuck in the middle)', 'alerte : < 50 % sur les deux (piège du milieu)') : ''}.</p>`);
+
+  /* ---- 07 QSPM ---- */
+  h2('07');
+  add(hsrc('QSPM')); add(qspmView(S, mk, false), 'mix');
+  h3(L('التقارب بين المصفوفات', 'Convergence of the matrices', 'Convergence des matrices')); add(convergence(S), 'mix');
+
+  /* ---- 08 recommendations ---- */
+  h2('08');
+  add(hsrc('Priority tiers and convergence'));
+  [1, 2, 3].forEach((t) => { const l = R.rows.filter((r) => r.tier === t); if (l.length) { h3(tierName(t)); l.forEach((r) => add(recCard(S, r), 'keep')); } });
+  if (S.units.length) { h3(L('تحركات المحفظة', 'Portfolio moves', 'Mouvements de portefeuille')); add('<ul>' + E.bcg(S).map((b) => { const ge = E.ge(S).find((x) => x.id === b.id); return `<li><b>${esc(tx(b.name))}</b>: ${tx(V.bcg[b.cell])}${ge ? ' / ' + tx(V.ge[ge.grp]) : ''} → ${E.MENU.bcg[b.cell].slice(0, 3).map((k) => tx(V.kind[k])).join('، ')}</li>`; }).join('') + '</ul>'); }
+
+  /* ---- 09 method ---- */
+  h2('09');
+  add(`<table class="t"><tr><th>${L('الإطار', 'Framework', 'Cadre')}</th><th>${L('المصدر', 'Source', 'Source')}</th><th>${L('الموضع', 'Where', 'Où')}</th><th>${L('القاعدة', 'Rule', 'Règle')}</th></tr>` + SOURCES.map((s) => `<tr><td>${esc(s[0])}</td><td>${esc(tx(V.src[s[1]]))}</td><td>${esc(L(s[2], s[3], s[4]))}</td><td>${esc(L(s[5] || '', s[6] || '', s[7] || ''))}</td></tr>`).join('') + '</table>', 'tbl');
+  add(`<p class="mut">${L('المرجع: Wheelen & Hunger، Strategic Management and Business Policy: Toward Global Sustainability، الطبعة 13. ديفيد: Strategic Management: Concepts and Cases.', 'Reference: Wheelen & Hunger, Strategic Management and Business Policy: Toward Global Sustainability, 13th ed. David: Strategic Management: Concepts and Cases.', 'Référence : Wheelen & Hunger, Strategic Management and Business Policy, 13e éd. David : Strategic Management: Concepts and Cases.')}</p>`);
+  h3(L('حدود التحليل', 'Limitations', 'Limites'));
+  add('<ul>' + LIMITS.map((x) => `<li>${esc(L(x[0], x[1], x[2]))}</li>`).join('') + '</ul>');
+  return B;
+}
+function buildReport(S, mk) {
+  const id = reportId(S), dstr = dateStr(new Date()), h = docHash(S);
+  const title = esc(L('تقرير التحليل الاستراتيجي', 'Strategic analysis report', 'Rapport d’analyse stratégique'));
+  const nm = esc(tx(S.profile.name) || L('شركة دون اسم', 'Unnamed company', 'Entreprise sans nom'));
+  const head = `<span class="hl">${title} — ${nm}</span><span class="pg"></span>`;
+  const foot = `<div class="sf-line"></div><div class="sf-bottom slim"><span>${esc(MK.co)} · Cairo · Dubai · London · ${esc(MK.web)}</span></div>`;
+  const full = `<div class="sf-line"></div>
+  <div class="sf-grid">
+    <div class="sf-left">
+      <div class="ttl">${L('ملاحظة المصدر والامتثال', 'Provenance & compliance note', 'Note de provenance et conformité')}:</div>
+      <p>${esc(L(`أُنتج هذا التقرير بأداة التحليل الاستراتيجي من الأرقام المُدخلة في المتصفح، ويتبع التحليل المنهج الموضح في القسم 09. لم تُرفع أي بيانات من الجهاز.`, `Produced by the Strategic Analysis Tool from the figures entered in the browser; the analysis follows the method set out in section 09. No data was uploaded from the device.`, `Produit par l’outil d’analyse stratégique à partir des chiffres saisis dans le navigateur ; l’analyse suit la méthode de la section 09. Aucune donnée n’a été téléversée.`))}</p>
+      <p class="pv">${esc(PRIV())}</p>
+      <div class="sf-hash">Doc ID ${esc(id)} · Hash ${esc(h)}</div>
+    </div>
+    <div class="sf-right">
+      <div class="sf-name">${L('د. كريم مكي', 'Dr. Karim Mekky', 'Dr Karim Mekky')}</div>
+      <div class="sf-role">${L('الشريك الإداري وكبير المستشارين الاستراتيجيين', 'Managing Partner & Lead Strategic Advisor', 'Associé gérant & conseiller stratégique principal')}</div>
+      <div class="sf-co">${esc(MK.co)}</div>
+      <div class="seal">✓ ${L('مُولَّد محلياً', 'Generated locally', 'Généré localement')}</div>
+    </div>
+  </div>
+  <div class="sf-bottom"><span>${esc(MK.co)} · Cairo · Dubai · London · ${esc(MK.web)}</span><span>${esc(id)}</span></div>`;
+  return `<div class="doc" id="docroot" dir="${LANG === 'ar' ? 'rtl' : 'ltr'}"><template class="tpl-head">${head}</template><template class="tpl-foot">${foot}</template><template class="tpl-footfull">${full}</template><div class="docflow">${docBlocks(S, mk).join('')}</div></div>`;
+}
+/* Paginates .docflow blocks into A4 sheets. Self-contained: also inlined into the downloaded HTML. */
+function paginateDoc(target) {
+  const MM = 3.7795275591;
+  const root = typeof target === 'string' ? document.querySelector(target) : (target || document.querySelector('.doc'));
+  if (!root || root.dataset.paged === '1') return 0;
+  const flow = root.querySelector('.docflow'); if (!flow) return 0;
+  const get = (c) => { const t = root.querySelector(c); return t ? t.innerHTML : ''; };
+  /* narrow screens: keep the document as one flowing column, no A4 pagination */
+  if (window.matchMedia && window.matchMedia('(max-width:819px)').matches) {
+    root.classList.add('flowmode');
+    const f = document.createElement('div'); f.className = 'sheetfoot'; f.innerHTML = get('.tpl-footfull');
+    root.appendChild(f); root.dataset.paged = '1'; return 1;
+  }
+  const headHTML = get('.tpl-head'), footHTML = get('.tpl-foot'), fullHTML = get('.tpl-footfull');
+  const blocks = Array.prototype.slice.call(flow.children);
+  flow.parentNode.removeChild(flow);
+  const sheets = [];
+  let sheet = null, body = null;
+  const mkSheet = (cover) => {
+    const s = document.createElement('div'); s.className = 'sheet' + (cover ? ' cover' : '');
+    s.innerHTML = '<div class="sheethead">' + headHTML + '</div><div class="sheetbody"></div><div class="sheetfoot">' + footHTML + '</div>';
+    root.appendChild(s); sheets.push(s); return s;
+  };
+  const open = (cover) => { sheet = mkSheet(cover); body = sheet.querySelector('.sheetbody'); };
+  const over = () => body.scrollHeight > body.clientHeight + 1;
+  const rem = () => { if (!body.children.length) return body.clientHeight; const r = body.getBoundingClientRect(); let b = r.top; for (let i = 0; i < body.children.length; i++) { const x = body.children[i].getBoundingClientRect().bottom; if (x > b) b = x; } return r.bottom - b; };
+  const place = (el) => { body.appendChild(el); if (over()) { body.removeChild(el); return false; } return true; };
+  const placeTable = (blk) => {
+    const tbl = blk.querySelector('table'); if (!tbl) return false;
+    const rows = Array.prototype.slice.call(tbl.querySelectorAll('tr'));
+    const headRows = rows.filter((r) => !r.querySelector('td'));
+    const bodyRows = rows.filter((r) => r.querySelector('td'));
+    const make = () => { const b = blk.cloneNode(false); const t = tbl.cloneNode(false); headRows.forEach((r) => t.appendChild(r.cloneNode(true))); b.appendChild(t); return b; };
+    let cur = make(); body.appendChild(cur); let tcur = cur.querySelector('table');
+    for (let i = 0; i < bodyRows.length; i++) {
+      const rc = bodyRows[i].cloneNode(true);
+      tcur.appendChild(rc);
+      if (over()) {
+        tcur.removeChild(rc);
+        open(false); cur = make(); body.appendChild(cur); tcur = cur.querySelector('table'); tcur.appendChild(rc);
+      }
+    }
+    return true;
+  };
+  const isHead = (b) => b.classList.contains('h2blk') || b.classList.contains('h3blk');
+  const small = (b) => !b.querySelector('table,.chart,svg') && (b.textContent || '').length < 220;
+  const fitsNow = (el) => { body.appendChild(el); const ok = !over(); body.removeChild(el); return ok; };
+  const splittable = (b) => { const t = b.querySelector('table'); return !!t && t.querySelectorAll('tr').length > 5; };
+  let started = false;
+  for (let i = 0; i < blocks.length; i++) {
+    const blk = blocks[i];
+    const isCover = blk.classList.contains('coverblk');
+    if (!started) { open(isCover); started = true; }
+    else if (isCover || blk.classList.contains('newpage')) open(false);
+    if (isHead(blk) && rem() < 20 * MM) open(false);
+    if (place(blk)) {
+      if (isCover) { open(false); continue; }
+      if (isHead(blk)) {
+        let j = i + 1, k = 0;
+        while (j < blocks.length && k < 2 && small(blocks[j])) { j++; k++; }
+        const nxt = blocks[j];
+        if (nxt && !fitsNow(nxt) && !splittable(nxt)) { body.removeChild(blk); open(false); body.appendChild(blk); }
+      }
+      continue;
+    }
+    if (placeTable(blk)) { continue; }
+    open(false); body.appendChild(blk);
+  }
+  const n = sheets.length;
+  sheets.forEach((s, i) => {
+    const pg = s.querySelector('.pg'); if (pg) pg.textContent = (i + 1) + ' / ' + n;
+  });
+  if (n) sheets[n - 1].querySelector('.sheetfoot').innerHTML = fullHTML;
+  root.dataset.paged = '1';
+  return n;
 }
 function standaloneHTML(S) {
   const css = document.getElementById('appcss').textContent;
   const body = buildReport(S, chartStatic);
-  return `<!doctype html><html lang="${LANG}" dir="${LANG === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(tx(S.profile.name))}</title><style>${css}</style></head><body><main>${body}</main></body></html>`;
+  return `<!doctype html><html lang="${LANG}" dir="${LANG === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(tx(S.profile.name))}</title><style>${css}</style></head><body><main>${body}</main><script>(${paginateDoc.toString()})(document.getElementById('docroot'));<\/script></body></html>`;
 }
 /* UI */
 const APP = { S: null, step: 0, tab: {}, dark: false };
@@ -1170,6 +1602,7 @@ function render() {
   <nav class="steps">${st.map((t, i) => `<button class="${i === APP.step ? 'on' : ''}" data-act="step:${i}"><b>${i + 1}</b> ${esc(t)}</button>`).join('')}</nav>
   <main>${fns[APP.step](S)}<div class="foot"><span class="sig">${SIG()}</span><br>${PRIV()}</div><div class="row hide-print" style="justify-content:space-between;margin-top:10px">${APP.step > 0 ? btn('step:' + (APP.step - 1), L('السابق', 'Back', 'Retour'), 'alt') : '<span></span>'}${APP.step < 7 ? btn('step:' + (APP.step + 1), L('التالي', 'Next', 'Suivant')) : ''}</div></main>`;
   const imp = document.getElementById('imp'); if (imp) imp.onchange = onImport;
+  const dr = document.getElementById('docroot'); if (dr) paginateDoc(dr);
   window.scrollTo(0, y); save();
 }
 function download(name, text, type) { const b = new Blob([text], { type }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
@@ -1183,7 +1616,7 @@ function act(a) {
     new: () => { if (confirm(L('بدء تحليل جديد فارغ؟ ستُستبدل البيانات الحالية (صدّرها أولاً إن أردت).', 'Start a blank analysis? Current data will be replaced (export first if you want to keep it).', 'Démarrer une analyse vierge ? Les données actuelles seront remplacées.'))) { APP.S = blankData(); APP.step = 0; APP.tab = {}; window.scrollTo(0, 0); } },
     example: () => { APP.S = exampleData(); APP.step = 0; APP.tab = {}; },
     export: () => download('strategic-analysis-data.json', JSON.stringify(S, null, 1), 'application/json'),
-    print: () => { render(); window.print(); }, dlhtml: () => download('strategic-analysis-report-' + LANG + '.html', standaloneHTML(S), 'text/html'),
+    print: () => { render(); setTimeout(() => window.print(), 80); }, dlhtml: () => download('strategic-analysis-report-' + LANG + '.html', standaloneHTML(S), 'text/html'),
     add: () => {
       const k = p[1];
       if (k === 'ext') S.ext.push({ id: uid('e'), cat: 'E', type: 'O', text: '', prob: 'M', imp: 'M', w: 5, r: 3, hz: 'I', note: '' });
